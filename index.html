@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11120f">
+  <meta name="description" content="Mubarak Mohammed is a software engineer building fintech and small-business tools for everyday Nigerians.">
+  <title>Mubarak Mohammed | Software Engineer</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #11120f;
+      --panel: #1a1c18;
+      --panel-light: #22241e;
+      --ink: #f4f3ec;
+      --muted: #a6a89d;
+      --line: rgba(244, 243, 236, .13);
+      --lime: #d6ff4f;
+      --lime-dark: #b5df2d;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --max: 1160px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        radial-gradient(ellipse at 88% 9%, rgba(214, 255, 79, .055), transparent 29rem),
+        var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 2px solid var(--lime); outline-offset: 5px; border-radius: 4px; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 16px rgba(214,255,79,.6); }
+
+    .site-header { padding: 23px 0; border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--ink); text-decoration: none; font-weight: 800; letter-spacing: -.04em; }
+    .brand-mark { display: grid; width: 36px; aspect-ratio: 1; place-items: center; border-radius: 11px; color: var(--bg); background: var(--lime); font-size: .82rem; letter-spacing: -.06em; }
+    .brand-name { font-size: .95rem; }
+    .nav-links { display: flex; align-items: center; gap: clamp(18px, 3vw, 38px); }
+    .nav-links a { color: var(--muted); font-size: .84rem; text-decoration: none; transition: color .2s ease; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links .nav-contact { padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); }
+    .nav-links .nav-contact:hover { border-color: var(--lime); color: var(--lime); }
+
+    .hero { display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: clamp(42px, 8vw, 112px); padding: clamp(74px, 10vw, 132px) 0 clamp(88px, 11vw, 144px); }
+    .hero-copy { position: relative; z-index: 1; }
+    .hero h1 { margin: 25px 0 22px; max-width: 760px; font-size: clamp(3.5rem, 8.2vw, 7.4rem); font-weight: 720; letter-spacing: -.085em; line-height: .91; }
+    .hero h1 span { color: var(--lime); font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.09em; }
+    .hero-text { max-width: 485px; color: var(--muted); font-size: clamp(1rem, 1.55vw, 1.15rem); line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; margin-top: 34px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 20px; border: 1px solid transparent; border-radius: 999px; text-decoration: none; font-size: .86rem; font-weight: 750; transition: transform .2s ease, background .2s ease, border-color .2s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--lime); color: #17190f; }
+    .button-primary:hover { background: #e4ff83; }
+    .button-quiet { border-color: var(--line); color: var(--ink); }
+    .button-quiet:hover { border-color: rgba(214,255,79,.55); }
+    .button svg { width: 16px; height: 16px; }
+
+    .portrait-stage { position: relative; width: 100%; max-width: 450px; justify-self: end; }
+    .hero-art { position: relative; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; border: 1px solid var(--line); border-radius: 28px; background: #191b16; box-shadow: 0 28px 80px rgba(0,0,0,.25); }
+    .hero-photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 38%; }
+    .hero-art::after { position: absolute; inset: 55% 0 0; content: ""; background: linear-gradient(transparent, rgba(17,18,15,.76)); pointer-events: none; }
+    .photo-caption { position: absolute; right: 22px; bottom: 20px; left: 22px; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 14px; color: var(--ink); font-size: .64rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .photo-caption span:first-child { display: inline-flex; align-items: center; gap: 9px; }
+    .photo-caption span:first-child::before { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 14px rgba(214,255,79,.65); content: ""; }
+
+    .tech-tv { padding: 15px; border: 1px solid var(--line); border-radius: 24px; background: linear-gradient(145deg, #1c1e19, #10110e); box-shadow: 0 24px 70px rgba(0,0,0,.24); }
+    .tv-topbar, .tv-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .tv-topbar { padding: 1px 4px 13px; }
+    .tv-title, .tv-tools { display: flex; align-items: center; gap: 9px; }
+    .tv-title { color: var(--muted); font-size: .67rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .tv-light { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 13px rgba(214,255,79,.7); }
+    .tv-count { color: #73766d; font-size: .61rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .motion-toggle { padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink); font: 650 .7rem/1 var(--sans); cursor: pointer; transition: border-color .2s ease, color .2s ease; }
+    .motion-toggle:hover { border-color: var(--lime); color: var(--lime); }
+    .tv-screen { position: relative; height: clamp(250px, 30vw, 360px); overflow: hidden; border: 1px solid rgba(214,255,79,.15); border-radius: 16px; background: radial-gradient(ellipse at 50% 50%, #18221a, #0d100e 75%); box-shadow: inset 0 0 50px rgba(0,0,0,.6), 0 0 32px rgba(214,255,79,.035); }
+    .tv-screen::before { position: absolute; z-index: 1; inset: 0; background: repeating-linear-gradient(to bottom, transparent 0 3px, rgba(255,255,255,.035) 3px 4px); content: ""; pointer-events: none; }
+    .tv-screen::after { position: absolute; z-index: 0; inset: 0; background: radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.36)); content: ""; pointer-events: none; }
+    .float-logo { position: absolute; top: 0; left: 0; z-index: 2; display: flex; width: 78px; height: 54px; flex-direction: column; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,.15); border-radius: 13px; background: rgba(18,20,18,.92); box-shadow: 0 8px 24px rgba(0,0,0,.3); backdrop-filter: blur(6px); color: var(--mark, var(--lime)); user-select: none; will-change: transform; }
+    .logo-mark { font-size: .94rem; font-weight: 900; letter-spacing: -.07em; line-height: 1; }
+    .logo-name { margin-top: 4px; color: rgba(244,243,236,.72); font-size: .47rem; font-weight: 750; letter-spacing: .09em; line-height: 1; text-transform: uppercase; white-space: nowrap; }
+    .logo-js { --mark: #f7df1e; }
+    .logo-py { --mark: #77b6e8; }
+    .logo-ts { --mark: #58a6ff; }
+    .logo-java { --mark: #f07a39; }
+    .logo-c { --mark: #a8c8ff; }
+    .logo-cpp { --mark: #81a9ff; }
+    .logo-csharp { --mark: #b993ff; }
+    .logo-go { --mark: #45d4d3; }
+    .logo-rust { --mark: #e3a477; }
+    .logo-php { --mark: #a9a4ef; }
+    .logo-ruby { --mark: #ff6d79; }
+    .logo-swift { --mark: #ff9361; }
+    .logo-kotlin { --mark: #bd8cff; }
+    .logo-dart { --mark: #55c7f2; }
+    .logo-sql { --mark: #8de0a4; }
+    .logo-r { --mark: #78a7ff; }
+    .logo-lua { --mark: #83a8ff; }
+    .logo-scala { --mark: #ff7272; }
+    .logo-perl { --mark: #8dc6e5; }
+    .logo-bash { --mark: #9bdc87; }
+    .logo-haskell { --mark: #d7a4fa; }
+    .logo-elixir { --mark: #d8a4e8; }
+    .logo-julia { --mark: #cc7eeb; }
+    .logo-matlab { --mark: #ef7055; }
+    .logo-objc { --mark: #60c4fa; }
+    .logo-asm { --mark: #f0b24d; }
+    .logo-cobol { --mark: #43b5d9; }
+    .logo-fortran { --mark: #e36570; }
+    .logo-groovy { --mark: #8ac059; }
+    .logo-erlang { --mark: #b56891; }
+    .logo-fsharp { --mark: #378bba; }
+    .logo-ocaml { --mark: #ed9c38; }
+    .logo-html { --mark: #ff8f5b; }
+    .logo-css { --mark: #66a8ff; }
+    .tv-footer { padding: 12px 4px 1px; color: var(--muted); font-size: .68rem; }
+
+    .section { padding: clamp(70px, 9vw, 112px) 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 34px; }
+    .section h2 { margin: 14px 0 0; font-size: clamp(2rem, 4vw, 3.55rem); line-height: 1; letter-spacing: -.065em; }
+    .section-lede { max-width: 340px; margin: 0 0 2px; color: var(--muted); font-size: .94rem; line-height: 1.75; }
+
+    .projects-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .project-card { display: flex; min-height: 390px; flex-direction: column; padding: 23px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012)); }
+    .project-meta { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 22px; }
+    .project-type, .project-state { font-size: .61rem; font-weight: 800; letter-spacing: .1em; line-height: 1.5; text-transform: uppercase; }
+    .project-type { color: var(--lime); }
+    .project-state { color: var(--muted); text-align: right; }
+    .project-card h3 { margin: 0; font-size: 1.48rem; letter-spacing: -.06em; line-height: 1.05; }
+    .project-subtitle { margin: 6px 0 13px; color: var(--ink); font-size: .83rem; font-weight: 650; }
+    .project-description { margin: 0; color: var(--muted); font-size: .82rem; line-height: 1.75; }
+    .project-points { display: grid; gap: 9px; margin: 16px 0 0; padding: 0; list-style: none; }
+    .project-points li { position: relative; padding-left: 16px; color: var(--muted); font-size: .76rem; line-height: 1.55; }
+    .project-points li::before { position: absolute; left: 0; color: var(--lime); content: "•"; }
+    .project-tags, .skill-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .project-tags { margin-top: auto; padding-top: 19px; }
+    .project-tags span, .skill-tags span { padding: 6px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: .64rem; font-weight: 650; line-height: 1; }
+
+    .skills-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .skill-card { padding: 21px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.025); }
+    .skill-card h3 { margin: 0 0 14px; font-size: 1.02rem; letter-spacing: -.03em; }
+
+    .link-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .link-card { position: relative; display: flex; min-height: 220px; flex-direction: column; padding: 24px; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012)); text-decoration: none; transition: transform .25s ease, border-color .25s ease, background .25s ease; }
+    .link-card:hover { transform: translateY(-5px); border-color: rgba(214,255,79,.55); background: linear-gradient(145deg, rgba(214,255,79,.09), rgba(255,255,255,.015)); }
+    .card-top { display: flex; align-items: center; justify-content: space-between; }
+    .icon-box { display: grid; width: 44px; aspect-ratio: 1; place-items: center; border: 1px solid var(--line); border-radius: 13px; color: var(--lime); background: rgba(255,255,255,.025); }
+    .icon-box svg { width: 21px; height: 21px; }
+    .arrow { color: var(--muted); font-size: 1.35rem; transition: color .2s ease, transform .2s ease; }
+    .link-card:hover .arrow { color: var(--lime); transform: translate(3px, -3px); }
+    .link-card h3 { margin: auto 0 5px; font-size: 1.22rem; letter-spacing: -.035em; }
+    .link-card p { margin: 0; color: var(--muted); font-size: .86rem; }
+    .card-tag { position: absolute; top: 26px; right: 55px; color: #7f8278; font-size: .64rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+
+    .about-grid { display: grid; grid-template-columns: .7fr 1.3fr; gap: clamp(34px, 9vw, 120px); align-items: start; }
+    .about-copy { max-width: 670px; color: var(--muted); font-size: clamp(1rem, 1.55vw, 1.13rem); line-height: 1.9; }
+    .about-copy p { margin: 0 0 20px; }
+    .about-copy strong { color: var(--ink); font-weight: 650; }
+    .note { display: flex; align-items: flex-start; gap: 14px; max-width: 620px; margin-top: 28px; padding: 17px 18px; border: 1px solid var(--line); border-radius: 14px; color: var(--muted); background: rgba(255,255,255,.025); font-size: .82rem; }
+    .note-mark { flex: 0 0 auto; color: var(--lime); font-size: 1.1rem; line-height: 1.3; }
+
+    .contact-band { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: clamp(28px, 5vw, 52px); border: 1px solid rgba(214,255,79,.23); border-radius: 22px; background: radial-gradient(ellipse at 90% 0%, rgba(214,255,79,.12), transparent 45%), var(--panel); }
+    .contact-band h2 { max-width: 590px; margin: 12px 0 0; font-size: clamp(2rem, 4.8vw, 4rem); line-height: .98; letter-spacing: -.075em; }
+    .contact-band .button { flex: 0 0 auto; }
+    .site-footer { padding: 28px 0 36px; color: var(--muted); font-size: .78rem; }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+    .footer-links { display: flex; gap: 18px; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--lime); }
+    .back-top { color: var(--muted); text-decoration: none; }
+    .back-top:hover { color: var(--lime); }
+
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; gap: 48px; padding-top: 75px; }
+      .portrait-stage { justify-self: center; }
+      .tv-screen { height: 300px; }
+      .float-logo { width: 56px; height: 42px; }
+      .logo-name { font-size: .4rem; }
+      .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .about-grid { grid-template-columns: 1fr; gap: 28px; }
+      .section-head { align-items: flex-start; flex-direction: column; }
+      .section-lede { max-width: 520px; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(100% - 34px, var(--max)); }
+      .site-header { padding: 16px 0; }
+      .brand-name { display: none; }
+      .nav { gap: 10px; }
+      .nav-links { gap: 8px; }
+      .nav-links a { font-size: .68rem; }
+      .nav-links .nav-contact { padding: 7px 8px; }
+      .hero { padding: 65px 0 76px; }
+      .hero h1 { font-size: clamp(3.4rem, 16vw, 5.2rem); }
+      .portrait-stage { max-width: 380px; }
+      .hero-art { border-radius: 22px; }
+      .tech-tv { padding: 10px; border-radius: 20px; }
+      .tv-screen { height: 288px; border-radius: 13px; }
+      .float-logo { width: 32px; height: 32px; border-radius: 50%; }
+      .logo-mark { font-size: .58rem; }
+      .logo-name { display: none; }
+      .tv-count { display: none; }
+      .tv-footer { font-size: .58rem; }
+      .projects-grid, .skills-grid { grid-template-columns: 1fr; }
+      .project-card { min-height: 0; }
+      .link-grid { grid-template-columns: 1fr; }
+      .link-card { min-height: 174px; }
+      .contact-band { align-items: flex-start; flex-direction: column; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Mubarak Mohammed, home">
+        <span class="brand-mark" aria-hidden="true">MM</span>
+        <span class="brand-name">Mubarak Mohammed</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#skills">Skills</a>
+        <a href="#languages">Languages</a>
+        <a class="nav-contact" href="#links">Connect <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <span class="eyebrow">Software engineer · Fintech · SaaS</span>
+        <h1 id="hero-title">Mubarak<br><span>Mohammed.</span></h1>
+        <p class="hero-text">I build fintech and small-business tools for everyday Nigerians. Full stack from Go backends and data models to React interfaces, with a focus on trust, clear audit trails, and shipping early.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
+          <a class="button button-quiet" href="mailto:mubarakmohammedmash@gmail.com">Get in touch <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="portrait-stage">
+        <div class="hero-art">
+          <img class="hero-photo" src="mubarak-office-portrait.jpg" alt="Portrait of Mubarak Mohammed in office attire" fetchpriority="high">
+          <div class="photo-caption" aria-hidden="true">
+            <span>Mubarak Mohammed</span>
+            <span>Portfolio · 01</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Selected work</span>
+            <h2 id="work-title">Built for everyday use.</h2>
+          </div>
+          <p class="section-lede">Fintech and small-business products shaped around real workflows, trustworthy records, and clear access controls.</p>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-meta"><span class="project-type">Fintech</span><span class="project-state">Active development</span></div>
+            <h3>Reach</h3>
+            <p class="project-subtitle">Digital Esusu / Ajo savings circles</p>
+            <p class="project-description">Digitizes rotating savings groups with scheduled contributions and transparent payouts, designed for Naira-based groups and Nigeria’s payments landscape.</p>
+            <ul class="project-points">
+              <li>Automated turn queues, payout dates, and flexible contribution cycles.</li>
+              <li>Immutable ledger, audit trail, and admin/member controls.</li>
+            </ul>
+            <div class="project-tags"><span>Go</span><span>REST APIs</span><span>SQLite</span><span>JavaScript</span><span>CSS</span></div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-meta"><span class="project-type">Small-business SaaS</span><span class="project-state">Built · backend live</span></div>
+            <h3>ShopManager</h3>
+            <p class="project-subtitle">Operations for Nigerian shops</p>
+            <p class="project-description">Replaces paper records with quick sales, inventory, expense, and profit tracking for supermarkets, pharmacies, and phone shops.</p>
+            <ul class="project-points">
+              <li>Manager and sales-rep permissions, approvals, and activity visibility.</li>
+              <li>Go and SQLite backend deployed on Render; React frontend.</li>
+            </ul>
+            <div class="project-tags"><span>Go</span><span>SQLite</span><span>React</span><span>RBAC</span><span>Render</span></div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-meta"><span class="project-type">Collaborative assignment</span><span class="project-state">In progress</span></div>
+            <h3>CampusFlow Next</h3>
+            <p class="project-subtitle">Python CLI ticket tracker</p>
+            <p class="project-description">A team upgrade to a command-line ticket tracker, delivered through a two-engineer pull-request workflow.</p>
+            <ul class="project-points">
+              <li>Validation, notes, search, reports, JSON storage, and tests.</li>
+              <li>Small, reviewable changes tracked in Git and GitHub.</li>
+            </ul>
+            <div class="project-tags"><span>Python</span><span>CLI</span><span>JSON</span><span>Testing</span><span>Git / PRs</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">What I work with</span>
+            <h2 id="skills-title">Skills &amp; focus.</h2>
+          </div>
+          <p class="section-lede">Full-stack delivery, with particular care for money movement, records, and permissions.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-card">
+            <h3>Backend</h3>
+            <div class="skill-tags"><span>Go</span><span>REST APIs</span><span>SQLite</span><span>Ledger design</span><span>Authentication</span><span>Roles</span><span>Rate limiting</span></div>
+          </article>
+          <article class="skill-card">
+            <h3>Frontend</h3>
+            <div class="skill-tags"><span>React</span><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Responsive dashboards</span><span>Dark mode</span></div>
+          </article>
+          <article class="skill-card">
+            <h3>Tools</h3>
+            <div class="skill-tags"><span>Python</span><span>Node.js</span><span>Git / GitHub</span><span>Pull requests</span><span>Render</span></div>
+          </article>
+          <article class="skill-card">
+            <h3>Domain</h3>
+            <div class="skill-tags"><span>Fintech</span><span>Esusu / Ajo</span><span>Small business</span><span>Audit trails</span><span>Nigerian payments</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section language-section" id="languages" aria-labelledby="languages-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">A little code playground</span>
+            <h2 id="languages-title">Languages in motion.</h2>
+          </div>
+          <p class="section-lede">A screensaver-style wall of language marks—bouncing around like the old DVD logo. Your portrait stays still; only the logos move.</p>
+        </div>
+        <div class="tech-tv">
+          <div class="tv-topbar">
+            <div class="tv-title"><span class="tv-light" aria-hidden="true"></span>Language screensaver</div>
+            <div class="tv-tools">
+              <span class="tv-count">34 marks</span>
+              <button class="motion-toggle" id="motion-toggle" type="button" aria-controls="language-screen" aria-pressed="false">Pause</button>
+            </div>
+          </div>
+          <div class="tv-screen" id="language-screen" role="img" aria-label="Floating logo-style marks for JavaScript, Python, TypeScript, Java, C, C++, C sharp, Go, Rust, PHP, Ruby, Swift, Kotlin, Dart, SQL, R, Lua, Scala, Perl, Bash, Haskell, Elixir, Julia, MATLAB, Objective-C, Assembly, COBOL, Fortran, Groovy, Erlang, F sharp, OCaml, HTML, and CSS.">
+            <span class="float-logo logo-js" title="JavaScript" aria-hidden="true"><span class="logo-mark">JS</span><span class="logo-name">JavaScript</span></span>
+            <span class="float-logo logo-py" title="Python" aria-hidden="true"><span class="logo-mark">Py</span><span class="logo-name">Python</span></span>
+            <span class="float-logo logo-ts" title="TypeScript" aria-hidden="true"><span class="logo-mark">TS</span><span class="logo-name">TypeScript</span></span>
+            <span class="float-logo logo-java" title="Java" aria-hidden="true"><span class="logo-mark">Ja</span><span class="logo-name">Java</span></span>
+            <span class="float-logo logo-c" title="C" aria-hidden="true"><span class="logo-mark">C</span><span class="logo-name">C</span></span>
+            <span class="float-logo logo-cpp" title="C++" aria-hidden="true"><span class="logo-mark">C++</span><span class="logo-name">C++</span></span>
+            <span class="float-logo logo-csharp" title="C sharp" aria-hidden="true"><span class="logo-mark">C#</span><span class="logo-name">C sharp</span></span>
+            <span class="float-logo logo-go" title="Go" aria-hidden="true"><span class="logo-mark">Go</span><span class="logo-name">Go</span></span>
+            <span class="float-logo logo-rust" title="Rust" aria-hidden="true"><span class="logo-mark">Rs</span><span class="logo-name">Rust</span></span>
+            <span class="float-logo logo-php" title="PHP" aria-hidden="true"><span class="logo-mark">PHP</span><span class="logo-name">PHP</span></span>
+            <span class="float-logo logo-ruby" title="Ruby" aria-hidden="true"><span class="logo-mark">rb</span><span class="logo-name">Ruby</span></span>
+            <span class="float-logo logo-swift" title="Swift" aria-hidden="true"><span class="logo-mark">Sw</span><span class="logo-name">Swift</span></span>
+            <span class="float-logo logo-kotlin" title="Kotlin" aria-hidden="true"><span class="logo-mark">Kt</span><span class="logo-name">Kotlin</span></span>
+            <span class="float-logo logo-dart" title="Dart" aria-hidden="true"><span class="logo-mark">D</span><span class="logo-name">Dart</span></span>
+            <span class="float-logo logo-sql" title="SQL" aria-hidden="true"><span class="logo-mark">SQL</span><span class="logo-name">SQL</span></span>
+            <span class="float-logo logo-r" title="R" aria-hidden="true"><span class="logo-mark">R</span><span class="logo-name">R</span></span>
+            <span class="float-logo logo-lua" title="Lua" aria-hidden="true"><span class="logo-mark">Lua</span><span class="logo-name">Lua</span></span>
+            <span class="float-logo logo-scala" title="Scala" aria-hidden="true"><span class="logo-mark">Sc</span><span class="logo-name">Scala</span></span>
+            <span class="float-logo logo-perl" title="Perl" aria-hidden="true"><span class="logo-mark">Pl</span><span class="logo-name">Perl</span></span>
+            <span class="float-logo logo-bash" title="Bash" aria-hidden="true"><span class="logo-mark">sh</span><span class="logo-name">Bash</span></span>
+            <span class="float-logo logo-haskell" title="Haskell" aria-hidden="true"><span class="logo-mark">Hs</span><span class="logo-name">Haskell</span></span>
+            <span class="float-logo logo-elixir" title="Elixir" aria-hidden="true"><span class="logo-mark">Ex</span><span class="logo-name">Elixir</span></span>
+            <span class="float-logo logo-julia" title="Julia" aria-hidden="true"><span class="logo-mark">Ju</span><span class="logo-name">Julia</span></span>
+            <span class="float-logo logo-matlab" title="MATLAB" aria-hidden="true"><span class="logo-mark">Mat</span><span class="logo-name">MATLAB</span></span>
+            <span class="float-logo logo-objc" title="Objective-C" aria-hidden="true"><span class="logo-mark">ObjC</span><span class="logo-name">Objective-C</span></span>
+            <span class="float-logo logo-asm" title="Assembly" aria-hidden="true"><span class="logo-mark">ASM</span><span class="logo-name">Assembly</span></span>
+            <span class="float-logo logo-cobol" title="COBOL" aria-hidden="true"><span class="logo-mark">Cob</span><span class="logo-name">COBOL</span></span>
+            <span class="float-logo logo-fortran" title="Fortran" aria-hidden="true"><span class="logo-mark">For</span><span class="logo-name">Fortran</span></span>
+            <span class="float-logo logo-groovy" title="Groovy" aria-hidden="true"><span class="logo-mark">Gr</span><span class="logo-name">Groovy</span></span>
+            <span class="float-logo logo-erlang" title="Erlang" aria-hidden="true"><span class="logo-mark">Er</span><span class="logo-name">Erlang</span></span>
+            <span class="float-logo logo-fsharp" title="F sharp" aria-hidden="true"><span class="logo-mark">F#</span><span class="logo-name">F sharp</span></span>
+            <span class="float-logo logo-ocaml" title="OCaml" aria-hidden="true"><span class="logo-mark">Oc</span><span class="logo-name">OCaml</span></span>
+            <span class="float-logo logo-html" title="HTML" aria-hidden="true"><span class="logo-mark">H5</span><span class="logo-name">HTML</span></span>
+            <span class="float-logo logo-css" title="CSS" aria-hidden="true"><span class="logo-mark">CSS</span><span class="logo-name">CSS</span></span>
+          </div>
+          <div class="tv-footer">
+            <span>Common languages &amp; web tools</span>
+            <span id="motion-state" aria-live="polite">Moving · tap Pause to stop</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="links" aria-labelledby="links-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Find me online</span>
+            <h2 id="links-title">Around the web.</h2>
+          </div>
+          <p class="section-lede">Choose where you’d like to go. Each link opens the right place to explore, connect, or say hello.</p>
+        </div>
+        <div class="link-grid">
+          <a class="link-card" href="https://github.com/mubarakmohammedmash-cmd" target="_blank" rel="noopener noreferrer" aria-label="Visit Mubarak Mohammed's GitHub profile">
+            <div class="card-top">
+              <span class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.7c3-.3 6.2-1.5 6.2-6.8a5.3 5.3 0 0 0-1.4-3.7 4.9 4.9 0 0 0-.1-3.7s-1.1-.3-3.8 1.4a13.1 13.1 0 0 0-6.9 0C5.4.9 4.3 1.2 4.3 1.2a4.9 4.9 0 0 0-.1 3.7 5.3 5.3 0 0 0-1.4 3.7c0 5.3 3.2 6.5 6.2 6.8a3.4 3.4 0 0 0-.9 2.7V22"/></svg>
+              </span>
+              <span class="card-tag">Code & projects</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3>GitHub</h3>
+            <p>Browse my repositories and code.</p>
+          </a>
+          <a class="link-card" href="https://www.linkedin.com/in/mubarak-mohammed-1408553b3/" target="_blank" rel="noopener noreferrer" aria-label="Visit Mubarak Mohammed's LinkedIn profile">
+            <div class="card-top">
+              <span class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10v7M8 7h.01M12 17v-7h3a3 3 0 0 1 3 3v4M12 13a3 3 0 0 1 3-3"/></svg>
+              </span>
+              <span class="card-tag">Professional profile</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3>LinkedIn</h3>
+            <p>Connect with me professionally.</p>
+          </a>
+          <a class="link-card" href="mailto:mubarakmohammedmash@gmail.com?subject=Hello%20Mubarak" aria-label="Email Mubarak Mohammed">
+            <div class="card-top">
+              <span class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+              </span>
+              <span class="card-tag">Direct contact</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3>Email</h3>
+            <p>mubarakmohammedmash@gmail.com</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <div>
+          <span class="eyebrow">How I build</span>
+          <h2 id="about-title">Trust is<br>the hard part.</h2>
+        </div>
+        <div class="about-copy">
+          <p>For products that move money, I prioritize <strong>immutable ledgers, clear audit trails, and role-based control</strong> over who can see or move funds.</p>
+          <p>I work across the stack—from Go services and database schemas to React interfaces—and prefer to deploy early, learn, and iterate.</p>
+          <div class="note"><span class="note-mark" aria-hidden="true">↳</span><span>My focus: useful financial and operations software for everyday Nigerians.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div class="contact-band">
+          <div>
+            <span class="eyebrow">Have a question or idea?</span>
+            <h2 id="contact-title">Let’s start<br>a conversation.</h2>
+          </div>
+          <a class="button button-primary" href="mailto:mubarakmohammedmash@gmail.com?subject=Hello%20Mubarak">Email me <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>© 2026 Mubarak Mohammed</span>
+      <div class="footer-links" aria-label="Social links">
+        <a href="https://github.com/mubarakmohammedmash-cmd" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/mubarak-mohammed-1408553b3/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:mubarakmohammedmash@gmail.com">Email</a>
+      </div>
+      <a class="back-top" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const screen = document.getElementById('language-screen');
+      const logos = [...screen.querySelectorAll('.float-logo')];
+      const toggle = document.getElementById('motion-toggle');
+      const motionState = document.getElementById('motion-state');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let paused = reducedMotion;
+      let movers = [];
+      let frameId = 0;
+      let lastTime = 0;
+
+      const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+
+      function arrangeLogos() {
+        const width = screen.clientWidth;
+        const height = screen.clientHeight;
+        const pad = 8;
+        const count = logos.length;
+        const cols = Math.ceil(Math.sqrt(count * width / height));
+        const rows = Math.ceil(count / cols);
+        const cellWidth = (width - pad * 2) / cols;
+        const cellHeight = (height - pad * 2) / rows;
+
+        movers = logos.map((element, index) => {
+          const logoWidth = element.offsetWidth;
+          const logoHeight = element.offsetHeight;
+          const col = index % cols;
+          const row = Math.floor(index / cols);
+          const x = clamp(pad + col * cellWidth + (cellWidth - logoWidth) / 2, pad, Math.max(pad, width - logoWidth - pad));
+          const y = clamp(pad + row * cellHeight + (cellHeight - logoHeight) / 2, pad, Math.max(pad, height - logoHeight - pad));
+          const angle = index * 2.39996;
+          const speedX = 36 + (index % 5) * 12;
+          const speedY = 28 + (index % 4) * 10;
+          const mover = { element, x, y, width: logoWidth, height: logoHeight, vx: Math.cos(angle) * speedX, vy: Math.sin(angle) * speedY };
+          element.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+          return mover;
+        });
+      }
+
+      function animate(now) {
+        if (paused) return;
+        const delta = lastTime ? Math.min((now - lastTime) / 1000, 0.04) : 0;
+        lastTime = now;
+        const width = screen.clientWidth;
+        const height = screen.clientHeight;
+        const pad = 8;
+
+        movers.forEach((mover) => {
+          const maxX = Math.max(pad, width - mover.width - pad);
+          const maxY = Math.max(pad, height - mover.height - pad);
+          mover.x += mover.vx * delta;
+          mover.y += mover.vy * delta;
+          if (mover.x <= pad) { mover.x = pad; mover.vx = Math.abs(mover.vx); }
+          else if (mover.x >= maxX) { mover.x = maxX; mover.vx = -Math.abs(mover.vx); }
+          if (mover.y <= pad) { mover.y = pad; mover.vy = Math.abs(mover.vy); }
+          else if (mover.y >= maxY) { mover.y = maxY; mover.vy = -Math.abs(mover.vy); }
+          mover.element.style.transform = `translate3d(${mover.x.toFixed(1)}px, ${mover.y.toFixed(1)}px, 0)`;
+        });
+
+        frameId = requestAnimationFrame(animate);
+      }
+
+      function setPaused(nextPaused) {
+        paused = nextPaused;
+        toggle.textContent = paused ? 'Resume' : 'Pause';
+        toggle.setAttribute('aria-pressed', String(paused));
+        motionState.textContent = paused ? 'Paused · logos holding position' : 'Moving · tap Pause to stop';
+        if (frameId) cancelAnimationFrame(frameId);
+        frameId = 0;
+        lastTime = 0;
+        if (!paused) frameId = requestAnimationFrame(animate);
+      }
+
+      toggle.addEventListener('click', () => setPaused(!paused));
+      window.addEventListener('resize', () => {
+        arrangeLogos();
+        lastTime = 0;
+      });
+      arrangeLogos();
+      setPaused(paused);
+    })();
+  </script>
+</body>
+</html>
